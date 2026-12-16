@@ -131,6 +131,7 @@ table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:15px}
 th,td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
 th{background:var(--soft);font-weight:500}
 .tbl{overflow-x:auto}
+.art-cta{max-width:760px;margin:0 auto 40px;padding:0 24px;text-align:center}
 .next{max-width:760px;margin:0 auto;padding:0 24px 80px}
 .next a{display:block;border:1px solid var(--line);padding:22px 26px;transition:.2s}
 .next a:hover{border-color:var(--ink)}

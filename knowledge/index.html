@@ -34,14 +34,34 @@
 
 <section class="sec" style="border:none;padding-top:56px">
  <div class="wrap">
-  <div class="cards" style="margin-top:0">
-   <a class="card" href="hardware.html"><span class="tag">五金</span><h3>系統櫃五金怎麼選：鉸鏈、滑軌、緩衝</h3><p>五金是每天都在用的部分，從結構到用法，一次看懂。</p><span class="more">閱讀全文</span></a>
+  <div class="filters" id="kfilters" style="margin-top:0;margin-bottom:28px"></div>
+  <div class="cards" id="kcards" style="margin-top:0">
+   <a class="card" href="compare.html"><span class="tag">比較</span><h3>系統櫃跟木作櫃怎麼選？差在工期、預算還是耐用度？</h3><p>不偏袒哪一種，從施工天數、造型彈性到後續維護，一次看懂怎麼搭配最剛好。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="quote.html"><span class="tag">報價</span><h3>系統櫃報價單怎麼看？為什麼同樣一尺，價差可以差到一倍？</h3><p>同樣寫「系統衣櫃」，報價卻差很多？看懂這 4 個真正影響價格的關鍵項目。</p><span class="more">閱讀全文</span></a>
    <a class="card" href="formaldehyde.html"><span class="tag">板材</span><h3>甲醛是什麼？板材標示怎麼看</h3><p>甲醛從哪來、等級標示代表什麼，以及挑板材時該問的問題。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="hardware.html"><span class="tag">五金</span><h3>系統櫃五金怎麼選：鉸鏈、滑軌、緩衝</h3><p>五金是每天都在用的部分，從結構到用法，一次看懂。</p><span class="more">閱讀全文</span></a>
    <a class="card" href="measure.html"><span class="tag">流程</span><h3>為什麼系統櫃一定要現場丈量</h3><p>圖面再精準，也要以現場為準，丈量到底量什麼？</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="depth.html"><span class="tag">尺寸</span><h3>櫃子做完還是不好收？動工前最容易算錯的 3 個空間深度</h3><p>差個 3 到 5 公分，門片就可能關不起來。丈量規劃前，先確認這三個最常踩雷的深度。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="design.html"><span class="tag">美感</span><h3>系統櫃怎麼做出俐落質感？內行都看這 3 個細節</h3><p>同樣是系統板材，為什麼有的看起來像高級訂製、有的卻顯得雜亂？差別都在比例與收口。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="light.html"><span class="tag">輕裝潢</span><h3>不打牆、不做木作，只靠系統櫃能做出設計感嗎？</h3><p>新成屋不想大動土木，又怕只做系統櫃看起來很單調？掌握三個原則就能住得有質感。</p><span class="more">閱讀全文</span></a>
   </div>
  </div>
 </section>
 <footer>© JO 匠作 系統櫃研所</footer>
+<script>
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('#kcards .card'));
+  var tags = ['全部'];
+  cards.forEach(function (c) { var t = c.querySelector('.tag').innerText; if (tags.indexOf(t) < 0) tags.push(t); });
+  var box = document.getElementById('kfilters'), cur = '全部';
+  function render() {
+    box.innerHTML = tags.map(function (t) { return '<button class="chip' + (t === cur ? ' on' : '') + '" data-t="' + t + '">' + t + '</button>'; }).join('');
+    cards.forEach(function (c) { c.style.display = (cur === '全部' || c.querySelector('.tag').innerText === cur) ? '' : 'none'; });
+  }
+  box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.getAttribute('data-t'); render(); } });
+  render();
+})();
+</script>
 <script>document.querySelectorAll('.navs a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.navs').classList.remove('open')})})</script>
 </body>
 </html>
