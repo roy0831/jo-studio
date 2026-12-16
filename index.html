@@ -105,12 +105,18 @@
   <div class="dim">KNOWLEDGE</div>
   <h2>知識分享</h2>
   <p class="lead">做系統櫃之前，先把關鍵知識搞懂。我們把常被問到的問題，整理成白話文章。</p>
-  <div class="cards">
+  <div class="slider-bar"><span class="hint">左右滑動看更多</span><span><button class="arrow" id="kprev" aria-label="上一篇">←</button><button class="arrow" id="knext" aria-label="下一篇">→</button></span></div>
+  <div class="slider" id="kslider">
    <a class="card" href="knowledge/compare.html"><span class="tag">比較</span><h3>系統櫃跟木作櫃怎麼選？差在工期、預算還是耐用度？</h3><p>不偏袒哪一種，從施工天數、造型彈性到後續維護，一次看懂怎麼搭配最剛好。</p><span class="more">閱讀全文</span></a>
    <a class="card" href="knowledge/quote.html"><span class="tag">報價</span><h3>系統櫃報價單怎麼看？為什麼同樣一尺，價差可以差到一倍？</h3><p>同樣寫「系統衣櫃」，報價卻差很多？看懂這 4 個真正影響價格的關鍵項目。</p><span class="more">閱讀全文</span></a>
    <a class="card" href="knowledge/depth.html"><span class="tag">尺寸</span><h3>櫃子做完還是不好收？動工前最容易算錯的 3 個空間深度</h3><p>差個 3 到 5 公分，門片就可能關不起來。丈量規劃前，先確認這三個最常踩雷的深度。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="knowledge/formaldehyde.html"><span class="tag">板材</span><h3>甲醛是什麼？板材標示怎麼看</h3><p>甲醛從哪來、等級標示代表什麼，以及挑板材時該問的問題。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="knowledge/hardware.html"><span class="tag">五金</span><h3>系統櫃五金怎麼選：鉸鏈、滑軌、緩衝</h3><p>五金是每天都在用的部分，從結構到用法，一次看懂。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="knowledge/measure.html"><span class="tag">流程</span><h3>為什麼系統櫃一定要現場丈量</h3><p>圖面再精準，也要以現場為準，丈量到底量什麼？</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="knowledge/design.html"><span class="tag">美感</span><h3>系統櫃怎麼做出俐落質感？內行都看這 3 個細節</h3><p>同樣是系統板材，為什麼有的看起來像高級訂製、有的卻顯得雜亂？差別都在比例與收口。</p><span class="more">閱讀全文</span></a>
+   <a class="card" href="knowledge/light.html"><span class="tag">輕裝潢</span><h3>不打牆、不做木作，只靠系統櫃能做出設計感嗎？</h3><p>新成屋不想大動土木，又怕只做系統櫃看起來很單調？掌握三個原則就能住得有質感。</p><span class="more">閱讀全文</span></a>
   </div>
-  <div class="center"><a class="btn" href="knowledge/index.html">全部 8 篇知識分享</a></div>
+  <div class="center"><a class="btn" href="knowledge/index.html">依分類瀏覽全部知識分享</a></div>
  </div>
 </section>
 
@@ -175,6 +181,22 @@ const ORDER = ["客廳", "餐廳", "玄關", "臥室", "書房", "廚房", "更�
     box.classList.add("show");
   });
   document.getElementById("lightbox").addEventListener("click", function () { this.classList.remove("show"); });
+  var ks = document.getElementById("kslider");
+  function kstep(d) {
+    var step = ks.querySelector(".card").offsetWidth + 20;
+    var i = Math.max(0, Math.min(ks.querySelectorAll(".card").length - 1, Math.round(ks.scrollLeft / step) + d));
+    var from = ks.scrollLeft, to = i * step, t0 = null;
+    ks.style.scrollSnapType = "none";
+    function tick(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / 350), e = 1 - Math.pow(1 - p, 3);
+      ks.scrollLeft = from + (to - from) * e;
+      if (p < 1) requestAnimationFrame(tick); else ks.style.scrollSnapType = "";
+    }
+    requestAnimationFrame(tick);
+  }
+  document.getElementById("kprev").addEventListener("click", function () { kstep(-1); });
+  document.getElementById("knext").addEventListener("click", function () { kstep(1); });
   filters.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (b) { cur = b.dataset.s; render(); }
