@@ -34,7 +34,6 @@
 
 <section class="sec" style="border:none;padding-top:56px">
  <div class="wrap">
-  <div class="filters" id="kfilters" style="margin-top:0;margin-bottom:28px"></div>
   <div class="cards" id="kcards" style="margin-top:0">
    <a class="card" href="compare.html"><span class="tag">比較</span><h3>系統櫃跟木作櫃怎麼選？差在工期、預算還是耐用度？</h3><p>不偏袒哪一種，從施工天數、造型彈性到後續維護，一次看懂怎麼搭配最剛好。</p><span class="more">閱讀全文</span></a>
    <a class="card" href="quote.html"><span class="tag">報價</span><h3>系統櫃報價單怎麼看？為什麼同樣一尺，價差可以差到一倍？</h3><p>同樣寫「系統衣櫃」，報價卻差很多？看懂這 4 個真正影響價格的關鍵項目。</p><span class="more">閱讀全文</span></a>
@@ -48,20 +47,6 @@
  </div>
 </section>
 <footer>© JO 匠作 系統櫃研所</footer>
-<script>
-(function () {
-  var cards = [].slice.call(document.querySelectorAll('#kcards .card'));
-  var tags = ['全部'];
-  cards.forEach(function (c) { var t = c.querySelector('.tag').innerText; if (tags.indexOf(t) < 0) tags.push(t); });
-  var box = document.getElementById('kfilters'), cur = '全部';
-  function render() {
-    box.innerHTML = tags.map(function (t) { return '<button class="chip' + (t === cur ? ' on' : '') + '" data-t="' + t + '">' + t + '</button>'; }).join('');
-    cards.forEach(function (c) { c.style.display = (cur === '全部' || c.querySelector('.tag').innerText === cur) ? '' : 'none'; });
-  }
-  box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.getAttribute('data-t'); render(); } });
-  render();
-})();
-</script>
 <script>document.querySelectorAll('.navs a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.navs').classList.remove('open')})})</script>
 </body>
 </html>
